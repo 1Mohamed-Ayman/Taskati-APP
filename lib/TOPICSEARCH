@@ -1,0 +1,39 @@
+Disk Caching (Persistent Storage):
+Purpose: Storing data on the device's local storage for persistence across app sessions and offline access.
+
+Tools:
+shared_preferences: For simple key-value pairs and small data.
+
+hive: A fast, lightweight NoSQL database for structured data.
+
+sqflite: A SQLite plugin for relational database storage.
+
+sembast: Another NoSQL persistent store for Dart.
+
+Image Caching:
+Purpose: Efficiently loading and displaying network images by caching them locally to prevent repeated downloads.
+
+Tools: cached_network_image is a popular package that handles image caching automatically.
+
+API Response Caching:
+Purpose: Storing responses from API calls to avoid redundant network requests.
+
+Tools:
+dio_cache_interceptor: A package that integrates caching mechanisms with the Dio HTTP client.
+
+Manual implementation using one of the persistent storage solutions (e.g., hive or sqflite) to store API responses.
+General Caching Workflow:
+
+Check Cache:
+When data is needed, first check if it exists in the local cache.
+Serve from Cache:
+If data is found in the cache, display it immediately for a faster user experience.
+
+Fetch from Source (if necessary):
+If the data is not in the cache or is outdated, fetch the latest data from the network or original source.
+
+Update Cache and UI:
+Store the newly fetched data in the cache and update the UI to reflect the fresh information.
+
+Cache Invalidation:
+Implement strategies to invalidate or refresh cached data when it becomes stale or new data is available. This can involve time-based expiration or explicit invalidation triggers.
