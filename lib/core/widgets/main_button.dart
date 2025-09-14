@@ -27,7 +27,7 @@ class MainButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.PrimaryColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(19),
+            borderRadius: BorderRadius.circular(10),
           ),
         ),
         onPressed: onPressed,

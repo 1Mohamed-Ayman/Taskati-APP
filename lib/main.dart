@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:taskati/core/constants/app_fonts.dart';
+import 'package:taskati/core/services/local_helper.dart';
 import 'package:taskati/core/utils/colors.dart';
 import 'package:taskati/features/splash/splash.dart';
 
-void main() {
+// make a local storage to store user data after that Run App
+Future<void> main() async {
+  await Hive.initFlutter();
+  await LocalHelper.init();
   runApp(const MainApp());
 }
 

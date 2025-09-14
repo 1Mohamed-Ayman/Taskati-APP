@@ -2,12 +2,16 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:taskati/core/constants/app_images.dart';
 import 'package:taskati/core/constants/functions/dialog.dart';
+import 'package:taskati/core/constants/functions/navigation.dart';
+import 'package:taskati/core/services/local_helper.dart';
 import 'package:taskati/core/utils/colors.dart';
 import 'package:taskati/core/widgets/custom_text_field.dart';
 import 'package:taskati/core/widgets/main_button.dart';
+import 'package:taskati/features/home/page/home_screen.dart';
 
 class UploadScreen extends StatefulWidget {
   const UploadScreen({super.key});
@@ -27,7 +31,9 @@ class _UploadScreenState extends State<UploadScreen> {
           TextButton(
             onPressed: () {
               if (path.isNotEmpty && namecontroller.text.isNotEmpty) {
-                print('Done');
+                LocalHelper.putUserData(namecontroller.text, path);
+                // push to home screen
+                pushWithReplacement(context, HomeScreen());
               } else if (path.isNotEmpty && namecontroller.text.isEmpty) {
                 showErrorDialog(context, 'Please Enter Your Name');
               } else if (path.isEmpty && namecontroller.text.isNotEmpty) {
