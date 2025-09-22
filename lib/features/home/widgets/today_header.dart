@@ -1,9 +1,6 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:taskati/core/constants/app_images.dart';
 import 'package:taskati/core/constants/functions/navigation.dart';
-import 'package:taskati/core/services/local_helper.dart';
 import 'package:taskati/core/utils/colors.dart';
 import 'package:taskati/core/utils/text_styles.dart';
 import 'package:taskati/core/widgets/main_button.dart';
@@ -22,7 +19,11 @@ class TodayHeader extends StatelessWidget {
             children: [
               Text(
                 DateFormat.yMMMMd().format(DateTime.now()),
-                style: TextStyles.titleStyle(color: AppColors.PrimaryColor),
+                style: TextStyles.bodyStyle(
+                  color: AppColors.PrimaryColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
 
               Text('Today', style: TextStyles.titleStyle()),
@@ -33,6 +34,7 @@ class TodayHeader extends StatelessWidget {
           width: 140,
           height: 40,
           text: '+ Add Task ',
+
           onPressed: () {
             pushTo(context, Addtasks());
           },

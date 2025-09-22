@@ -14,13 +14,17 @@ class HomeHeader extends StatelessWidget {
       children: [
         Expanded(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Hello , ${LocalHelper.getData(LocalHelper.kName)}',
                 style: TextStyles.titleStyle(color: AppColors.PrimaryColor),
               ),
 
-              Text('Have a Nice day', style: TextStyles.bodyStyle()),
+              Text(
+                'im a flutter developer 👨‍💻',
+                style: TextStyles.bodyStyle(),
+              ),
             ],
           ),
         ),
